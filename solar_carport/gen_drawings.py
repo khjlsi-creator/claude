@@ -62,7 +62,7 @@ class Sheet:
 
     def text(self, x, y, s, size=3.0, anchor="start", weight="normal", rot=0, c="#111"):
         t = f' transform="rotate({rot} {x:.2f} {y:.2f})"' if rot else ""
-        self.add(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{c}"{t}>{s}</text>')
+        self.add(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{c}"{t}>{str(s).replace("&", "&amp;")}</text>')
 
     # ---- 치수 ----
     def dimh(self, x1, x2, yref, off, label, size=2.7):
